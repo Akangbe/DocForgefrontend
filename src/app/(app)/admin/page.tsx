@@ -11,7 +11,7 @@ import {
 
 import { PageHeader } from "@/components/shared/page-header";
 import { ErrorState } from "@/components/shared/error-state";
-import { StatCard } from "@/components/shared/stat-card";
+import { StatCard, StatStrip } from "@/components/shared/stat-card";
 import { StatCardsSkeleton } from "@/components/shared/list-skeleton";
 import { AdminGuard } from "@/features/admin/admin-guard";
 import { useAdminOverview } from "@/features/admin/hooks";
@@ -36,6 +36,7 @@ function AdminOverviewContent() {
   return (
     <div className="space-y-6">
       <PageHeader
+        eyebrow="Admin"
         title="Platform overview"
         description="Lifetime stats across every tenant on DocForge."
       />
@@ -45,45 +46,32 @@ function AdminOverviewContent() {
       ) : overview.isError ? (
         <ErrorState onRetry={() => overview.refetch()} />
       ) : overview.data ? (
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          <StatCard
-            label="Total users"
-            value={overview.data.totalUsers ?? 0}
-            icon={Users}
-            accent="primary"
-          />
-          <StatCard
-            label="Admins"
-            value={overview.data.totalAdmins ?? 0}
-            icon={UserCog}
-            accent="accent"
-          />
+        <StatStrip columns={3}>
+          <StatCard label="Total users" value={overview.data.totalUsers ?? 0} icon={Users} />
+          <StatCard label="Admins" value={overview.data.totalAdmins ?? 0} icon={UserCog} />
           <StatCard
             label="Super admins"
             value={overview.data.totalSuperAdmins ?? 0}
             icon={ShieldCheck}
-            accent="warning"
           />
           <StatCard
             label="Tenants"
             value={overview.data.totalTenants ?? 0}
             icon={Building2}
-            accent="primary"
           />
           <StatCard
             label="Active Pro subscriptions"
             value={overview.data.activeProSubscriptions ?? 0}
             icon={Sparkles}
-            accent="success"
           />
           <StatCard
             label="Lifetime revenue"
             value={formatRevenue(overview.data.totalRevenueMinor, overview.data.currency)}
             icon={CircleDollarSign}
-            accent="success"
+            accent="accent"
             hint="Gross, all-time"
           />
-        </div>
+        </StatStrip>
       ) : null}
     </div>
   );

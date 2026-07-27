@@ -22,17 +22,22 @@ export function UserMenu() {
 
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger className="flex items-center gap-2 rounded-full outline-none focus-visible:ring-2 focus-visible:ring-ring/50">
-        <Avatar className="size-8">
-          <AvatarFallback className="bg-primary text-primary-foreground text-xs font-medium">
+      <DropdownMenuTrigger
+        aria-label="Account menu"
+        className="flex items-center rounded-full outline-none focus-ring"
+      >
+        <Avatar className="size-7 ring-1 ring-line">
+          <AvatarFallback className="bg-surface-sunken text-[0.6875rem] font-semibold text-fg">
             {initialsFromName(user.fullName)}
           </AvatarFallback>
         </Avatar>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="w-56">
+      <DropdownMenuContent align="end" className="w-60">
         <DropdownMenuLabel className="font-normal">
-          <p className="truncate text-sm font-medium text-foreground">{user.fullName}</p>
-          <p className="truncate text-xs text-muted-foreground">{user.email}</p>
+          <p className="truncate text-[0.8125rem] font-medium text-fg">
+            {user.fullName}
+          </p>
+          <p className="truncate text-xs text-fg-subtle">{user.email}</p>
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
         <DropdownMenuItem asChild>

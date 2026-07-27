@@ -37,19 +37,19 @@ export function DocumentsToolbar({
   newLabel,
 }: DocumentsToolbarProps) {
   return (
-    <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-      <div className="flex flex-1 flex-col gap-3 sm:flex-row sm:items-center">
+    <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-1 flex-col gap-2.5 sm:flex-row sm:items-center">
         <div className="relative sm:w-72">
-          <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
+          <Search className="pointer-events-none absolute top-1/2 left-3 size-3.5 -translate-y-1/2 text-fg-faint" />
           <Input
             value={search}
             onChange={(e) => onSearchChange(e.target.value)}
             placeholder={searchPlaceholder}
-            className="pl-9"
+            className="h-9 pl-8.5"
           />
         </div>
         <Select value={sort} onValueChange={onSortChange}>
-          <SelectTrigger className="sm:w-48">
+          <SelectTrigger className="h-9 sm:w-44">
             <SelectValue placeholder="Sort by" />
           </SelectTrigger>
           <SelectContent>
@@ -61,7 +61,7 @@ export function DocumentsToolbar({
           </SelectContent>
         </Select>
       </div>
-      <Button asChild>
+      <Button asChild size="lg">
         <Link href={newHref}>
           <Plus className="size-4" />
           {newLabel}

@@ -5,7 +5,7 @@ import { Mails } from "lucide-react";
 import toast from "react-hot-toast";
 
 import { DocumentsToolbar } from "@/components/shared/documents-toolbar";
-import { DocumentRow } from "@/components/shared/document-row";
+import { DocumentList, DocumentRow } from "@/components/shared/document-row";
 import { EmptyState } from "@/components/shared/empty-state";
 import { ErrorState } from "@/components/shared/error-state";
 import { ListSkeleton } from "@/components/shared/list-skeleton";
@@ -95,7 +95,7 @@ export default function CoverLettersPage() {
           }
         />
       ) : (
-        <div className="space-y-3">
+        <DocumentList>
           {items.map((coverLetter) => (
             <DocumentRow
               key={coverLetter.id}
@@ -109,7 +109,7 @@ export default function CoverLettersPage() {
               onDelete={() => setDeleting(coverLetter)}
             />
           ))}
-        </div>
+        </DocumentList>
       )}
 
       {coverLetters.data && (

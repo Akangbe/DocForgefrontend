@@ -4,21 +4,34 @@ import { Slot } from "radix-ui"
 
 import { cn } from "@/lib/utils"
 
+/**
+ * Rectangular with a small radius rather than a full pill. Pills read as
+ * decorative; a tight-radius tag reads as metadata, which is what a badge
+ * almost always is. Soft variants pair a 10%-alpha tint with a hairline of
+ * the same hue so they sit on white and on dark without restyling.
+ */
 const badgeVariants = cva(
-  "group/badge inline-flex h-5 w-fit shrink-0 items-center justify-center gap-1 overflow-hidden rounded-4xl border border-transparent px-2 py-0.5 text-xs font-medium whitespace-nowrap transition-all focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 [&>svg]:pointer-events-none [&>svg]:size-3!",
+  [
+    "group/badge inline-flex h-5.5 w-fit shrink-0 items-center justify-center gap-1",
+    "overflow-hidden rounded-md border px-1.5",
+    "text-[0.6875rem] leading-none font-medium tracking-[0.005em] whitespace-nowrap",
+    "transition-colors duration-150 ease-out-quint",
+    "focus-ring",
+    "[&>svg]:pointer-events-none [&>svg]:size-3!",
+  ],
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground [a]:hover:bg-primary/80",
-        secondary:
-          "bg-secondary text-secondary-foreground [a]:hover:bg-secondary/80",
-        destructive:
-          "bg-destructive/10 text-destructive focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:focus-visible:ring-destructive/40 [a]:hover:bg-destructive/20",
-        outline:
-          "border-border text-foreground [a]:hover:bg-muted [a]:hover:text-muted-foreground",
-        ghost:
-          "hover:bg-muted hover:text-muted-foreground dark:hover:bg-muted/50",
-        link: "text-primary underline-offset-4 hover:underline",
+        default: "border-transparent bg-primary text-primary-foreground",
+        brand: "border-brand-line bg-brand-soft text-accent-foreground",
+        secondary: "border-transparent bg-secondary text-secondary-foreground",
+        outline: "border-line bg-surface text-fg-muted",
+        muted: "border-transparent bg-surface-sunken text-fg-muted",
+        success: "border-success/25 bg-success/10 text-success",
+        warning: "border-warning/30 bg-warning/12 text-warning",
+        destructive: "border-destructive/25 bg-destructive/10 text-destructive",
+        ghost: "border-transparent text-fg-muted hover:bg-surface-hover",
+        link: "border-transparent text-brand underline-offset-4 hover:underline",
       },
     },
     defaultVariants: {

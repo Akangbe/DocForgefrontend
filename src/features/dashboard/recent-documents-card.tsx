@@ -4,8 +4,6 @@ import Link from "next/link";
 import { ArrowRight, type LucideIcon } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { EmptyState } from "@/components/shared/empty-state";
 import { ErrorState } from "@/components/shared/error-state";
 import { Skeleton } from "@/components/ui/skeleton";
 import { formatRelativeTime } from "@/utils/format";
@@ -22,6 +20,13 @@ interface RecentDocumentsCardProps {
   emptyLabel: string;
 }
 
+/**
+ * A panel with a real header bar and a hairline-separated list. The header
+ * sits on the sunken surface so the panel has a visible masthead, and rows
+ * are a fixed height so three panels side by side line up across columns —
+ * ragged row heights between adjacent panels is what made the old dashboard
+ * look assembled rather than designed.
+ */
 export function RecentDocumentsCard({
   title,
   icon: Icon,
@@ -34,64 +39,68 @@ export function RecentDocumentsCard({
   emptyLabel,
 }: RecentDocumentsCardProps) {
   return (
-    <Card className="h-full">
-      <CardHeader className="flex flex-row items-center justify-between space-y-0">
-        <CardTitle className="flex items-center gap-2 text-base">
-          <Icon className="size-4 text-muted-foreground" />
-          {title}
-        </CardTitle>
-        <Button asChild variant="ghost" size="sm">
+    <div className="flex h-full flex-col overflow-hidden rounded-xl border border-line bg-surface shadow-xs">
+      <div className="flex h-11 shrink-0 items-center justify-between gap-2 border-b border-line bg-surface-sunken/50 pr-1.5 pl-4">
+        <div className="flex min-w-0 items-center gap-2">
+          <Icon className="size-3.5 shrink-0 text-fg-faint" aria-hidden />
+          <h2 className="truncate text-[0.8125rem] font-semibold tracking-[-0.008em] text-fg">
+            {title}
+          </h2>
+        </div>
+        <Button asChild variant="ghost" size="xs" className="shrink-0">
           <Link href={viewAllHref}>
             View all
-            <ArrowRight className="size-3.5" />
+            <ArrowRight className="size-3" />
           </Link>
         </Button>
-      </CardHeader>
-      <CardContent>
+      </div>
+
+      <div className="flex-1">
         {isLoading ? (
-          <div className="space-y-3">
-            <Skeleton className="h-10 w-full" />
-            <Skeleton className="h-10 w-full" />
-            <Skeleton className="h-10 w-full" />
+          <div className="divide-y divide-line">
+            {[68, 52, 60].map((w, i) => (
+              <div key={i} className="space-y-2 px-4 py-3">
+                <Skeleton className="h-3.5 rounded-sm" style={{ width: `${w}%` }} />
+                <Skeleton className="h-2.5 w-1/3 rounded-sm" />
+              </div>
+            ))}
           </div>
         ) : isError ? (
-          <ErrorState onRetry={onRetry} className="py-8" />
+          <ErrorState onRetry={onRetry} className="border-0 py-10 shadow-none" />
         ) : items.length === 0 ? (
-          <EmptyState
-            icon={Icon}
-            title={emptyLabel}
-            action={
-              <Button asChild size="sm">
-                <Link href={newHref}>Create your first one</Link>
-              </Button>
-            }
-            className="py-8"
-          />
+          <div className="flex h-full flex-col items-center justify-center px-6 py-10 text-center">
+            <p className="text-[0.8125rem] text-fg-muted">{emptyLabel}</p>
+            <Button asChild size="sm" variant="outline" className="mt-3">
+              <Link href={newHref}>Create the first one</Link>
+            </Button>
+          </div>
         ) : (
-          <ul className="divide-y divide-border">
+          <ul className="divide-y divide-line">
             {items.map((item) => (
               <li key={item.id}>
                 <Link
                   href={`${viewAllHref}/${item.id}`}
-                  className="flex items-center justify-between gap-3 py-3 text-sm transition-colors first:pt-0 last:pb-0 hover:text-primary"
+                  className="flex items-center justify-between gap-3 px-4 py-3 transition-colors duration-150 ease-out-quint hover:bg-surface-hover focus-ring-inset"
                 >
                   <div className="min-w-0">
-                    <p className="truncate font-medium text-foreground">{item.title}</p>
+                    <p className="truncate text-[0.8125rem] font-medium text-fg">
+                      {item.title}
+                    </p>
                     {item.subtitle && (
-                      <p className="truncate text-xs text-muted-foreground">
+                      <p className="mt-0.5 truncate text-xs text-fg-subtle">
                         {item.subtitle}
                       </p>
                     )}
                   </div>
-                  <span className="shrink-0 text-xs text-muted-foreground">
+                  <time className="shrink-0 text-xs text-fg-faint tabular">
                     {formatRelativeTime(item.updatedAt)}
-                  </span>
+                  </time>
                 </Link>
               </li>
             ))}
           </ul>
         )}
-      </CardContent>
-    </Card>
+      </div>
+    </div>
   );
 }

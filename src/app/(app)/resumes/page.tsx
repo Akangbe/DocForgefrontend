@@ -5,7 +5,7 @@ import { FileText } from "lucide-react";
 import toast from "react-hot-toast";
 
 import { DocumentsToolbar } from "@/components/shared/documents-toolbar";
-import { DocumentRow } from "@/components/shared/document-row";
+import { DocumentList, DocumentRow } from "@/components/shared/document-row";
 import { EmptyState } from "@/components/shared/empty-state";
 import { ErrorState } from "@/components/shared/error-state";
 import { ListSkeleton } from "@/components/shared/list-skeleton";
@@ -93,7 +93,7 @@ export default function ResumesPage() {
           }
         />
       ) : (
-        <div className="space-y-3">
+        <DocumentList>
           {items.map((resume) => (
             <DocumentRow
               key={resume.id}
@@ -104,7 +104,7 @@ export default function ResumesPage() {
               onDelete={() => setDeleting(resume)}
             />
           ))}
-        </div>
+        </DocumentList>
       )}
 
       {resumes.data && (

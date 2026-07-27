@@ -1,16 +1,33 @@
 import { Badge } from "@/components/ui/badge";
-import { cn } from "@/lib/utils";
 import type { SubscriptionStatus, UserRole } from "@/types";
 
-const statusStyles: Record<SubscriptionStatus, string> = {
-  ACTIVE: "bg-success/10 text-success border-success/20",
-  CANCELED: "bg-muted text-muted-foreground border-border",
-  EXPIRED: "bg-destructive/10 text-destructive border-destructive/20",
+/**
+ * Status is communicated by a semantic badge variant plus a leading dot.
+ * The dot carries the colour so the label itself can stay high-contrast and
+ * readable — colour-as-text fails for the ~8% of users with a CVD.
+ */
+function Dot({ className }: { className?: string }) {
+  return (
+    <span
+      aria-hidden
+      className={`size-1.5 shrink-0 rounded-full bg-current ${className ?? ""}`}
+    />
+  );
+}
+
+const statusVariant: Record<
+  SubscriptionStatus,
+  "success" | "muted" | "destructive"
+> = {
+  ACTIVE: "success",
+  CANCELED: "muted",
+  EXPIRED: "destructive",
 };
 
 export function SubscriptionStatusBadge({ status }: { status: SubscriptionStatus }) {
   return (
-    <Badge variant="outline" className={cn("font-medium", statusStyles[status])}>
+    <Badge variant={statusVariant[status]} className="gap-1.5 pl-1.5">
+      <Dot />
       {status.charAt(0) + status.slice(1).toLowerCase()}
     </Badge>
   );
@@ -19,29 +36,20 @@ export function SubscriptionStatusBadge({ status }: { status: SubscriptionStatus
 export function PlanBadge({ plan }: { plan: "FREE" | "PRO" }) {
   return (
     <Badge
-      variant="outline"
-      className={cn(
-        "font-medium",
-        plan === "PRO"
-          ? "bg-primary/10 text-primary border-primary/20"
-          : "bg-secondary text-secondary-foreground border-border"
-      )}
+      variant={plan === "PRO" ? "default" : "outline"}
+      className="eyebrow h-5.5 px-1.5 tracking-[0.08em]"
     >
       {plan}
     </Badge>
   );
 }
 
-const roleStyles: Record<UserRole, string> = {
-  USER: "bg-secondary text-secondary-foreground border-border",
-  ADMIN: "bg-accent text-accent-foreground border-accent/30",
-  SUPER_ADMIN: "bg-warning/10 text-warning border-warning/20",
+const roleVariant: Record<UserRole, "outline" | "brand" | "warning"> = {
+  USER: "outline",
+  ADMIN: "brand",
+  SUPER_ADMIN: "warning",
 };
 
 export function RoleBadge({ role }: { role: UserRole }) {
-  return (
-    <Badge variant="outline" className={cn("font-medium", roleStyles[role])}>
-      {role.replace("_", " ")}
-    </Badge>
-  );
+  return <Badge variant={roleVariant[role]}>{role.replace("_", " ")}</Badge>;
 }

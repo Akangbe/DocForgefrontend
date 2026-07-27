@@ -4,153 +4,536 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* ==========================================================================
+   DocForge Design System
+   --------------------------------------------------------------------------
+   Principles
+   1. One neutral ramp. Every gray in the product is derived from hue 264 at
+      low chroma so surfaces, lines and text feel like one material.
+   2. Ink is the primary action. Brand indigo is reserved for links, focus,
+      selection and data — never for a wall of buttons.
+   3. Hairlines over shadows. Elevation is earned; most surfaces are defined
+      by a 1px line, not a drop shadow.
+   4. Density is confidence. Tight radii, tight leading, tabular numerals.
+   ========================================================================== */
+
 @theme inline {
+  /* ---- Typefaces ---------------------------------------------------- */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-source-serif), ui-serif, Georgia, serif;
+  --font-heading: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+
+  /* ---- Editorial display scale --------------------------------------
+     Used for marketing + auth headlines. Optical tracking tightens as
+     size grows, the way a type designer would set it.                   */
+  --text-display-xs: 1.5rem;
+  --text-display-xs--line-height: 1.25;
+  --text-display-xs--letter-spacing: -0.014em;
+  --text-display-sm: 1.875rem;
+  --text-display-sm--line-height: 1.2;
+  --text-display-sm--letter-spacing: -0.018em;
+  --text-display-md: 2.5rem;
+  --text-display-md--line-height: 1.12;
+  --text-display-md--letter-spacing: -0.022em;
+  --text-display-lg: 3.25rem;
+  --text-display-lg--line-height: 1.06;
+  --text-display-lg--letter-spacing: -0.026em;
+  --text-display-xl: 4.25rem;
+  --text-display-xl--line-height: 1.02;
+  --text-display-xl--letter-spacing: -0.03em;
+  --text-display-2xl: 5.25rem;
+  --text-display-2xl--line-height: 0.98;
+  --text-display-2xl--letter-spacing: -0.034em;
+
+  /* ---- Surfaces ------------------------------------------------------ */
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-sunken: var(--surface-sunken);
+  --color-surface-hover: var(--surface-hover);
+  --color-ink: var(--ink);
+  --color-ink-foreground: var(--ink-foreground);
+
+  /* ---- Text ---------------------------------------------------------- */
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-subtle: var(--fg-subtle);
+  --color-fg-faint: var(--fg-faint);
+
+  /* ---- Lines --------------------------------------------------------- */
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+
+  /* ---- Brand --------------------------------------------------------- */
+  --color-brand: var(--brand);
+  --color-brand-hover: var(--brand-hover);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-line: var(--brand-line);
+  --color-brand-foreground: var(--brand-foreground);
+
+  /* ---- Legacy shadcn aliases (kept so every untouched component
+          inherits the new system automatically) ----------------------- */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-sans);
-  --font-mono: var(--font-geist-mono);
-  --font-heading: var(--font-sans);
-  --color-sidebar-ring: var(--sidebar-ring);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar: var(--sidebar);
-  --color-chart-5: var(--chart-5);
-  --color-chart-4: var(--chart-4);
-  --color-chart-3: var(--chart-3);
-  --color-chart-2: var(--chart-2);
-  --color-chart-1: var(--chart-1);
-  --color-ring: var(--ring);
-  --color-input: var(--input);
-  --color-border: var(--border);
-  --color-destructive: var(--destructive);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-accent: var(--accent);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-muted: var(--muted);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-secondary: var(--secondary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-primary: var(--primary);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-popover: var(--popover);
-  --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
   --color-success: var(--success);
   --color-success-foreground: var(--success-foreground);
+  --color-success-soft: var(--success-soft);
   --color-warning: var(--warning);
   --color-warning-foreground: var(--warning-foreground);
-  --radius-sm: calc(var(--radius) * 0.6);
-  --radius-md: calc(var(--radius) * 0.8);
+  --color-warning-soft: var(--warning-soft);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* ---- Radii — tighter than default. Serious software has small radii. */
+  --radius-sm: calc(var(--radius) - 3px);
+  --radius-md: calc(var(--radius) - 1px);
   --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
-  --radius-2xl: calc(var(--radius) * 1.8);
-  --radius-3xl: calc(var(--radius) * 2.2);
-  --radius-4xl: calc(var(--radius) * 2.6);
+  --radius-xl: calc(var(--radius) + 3px);
+  --radius-2xl: calc(var(--radius) + 7px);
+  --radius-3xl: calc(var(--radius) + 13px);
+  --radius-4xl: calc(var(--radius) + 21px);
+
+  /* ---- Elevation — multi-layer, hue-tinted, low alpha. ---------------- */
+  --shadow-xs: 0 1px 1px 0 var(--shadow-tint-a);
+  --shadow-sm: 0 1px 2px -1px var(--shadow-tint-b), 0 1px 1px 0 var(--shadow-tint-a);
+  --shadow-md: 0 4px 8px -4px var(--shadow-tint-b), 0 2px 4px -2px var(--shadow-tint-a),
+    0 1px 1px 0 var(--shadow-tint-a);
+  --shadow-lg: 0 12px 24px -8px var(--shadow-tint-c), 0 4px 8px -4px var(--shadow-tint-b),
+    0 1px 2px 0 var(--shadow-tint-a);
+  --shadow-xl: 0 28px 56px -16px var(--shadow-tint-d), 0 12px 24px -12px var(--shadow-tint-c),
+    0 1px 2px 0 var(--shadow-tint-a);
+
+  /* ---- Motion — one easing curve for the whole product. -------------- */
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out-quint: cubic-bezier(0.83, 0, 0.17, 1);
 }
 
+/* ==========================================================================
+   Light theme
+   ========================================================================== */
 :root {
-  /* Warm white background, pure white cards, neutral gray text */
-  --background: oklch(0.985 0.003 75);
-  --foreground: oklch(0.22 0.015 260);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.22 0.015 260);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.22 0.015 260);
-  /* Primary: deep navy */
-  --primary: oklch(0.24 0.05 262);
-  --primary-foreground: oklch(0.99 0 0);
-  /* Secondary: slate */
-  --secondary: oklch(0.95 0.008 260);
-  --secondary-foreground: oklch(0.32 0.03 260);
-  --muted: oklch(0.96 0.005 75);
-  --muted-foreground: oklch(0.5 0.015 260);
-  /* Accent: emerald */
-  --accent: oklch(0.94 0.05 165);
-  --accent-foreground: oklch(0.32 0.09 165);
-  /* Danger: rose */
-  --destructive: oklch(0.55 0.22 15);
-  --destructive-foreground: oklch(0.99 0 0);
-  /* Success: green */
-  --success: oklch(0.55 0.15 150);
-  --success-foreground: oklch(0.99 0 0);
-  /* Warning: amber */
-  --warning: oklch(0.65 0.16 75);
-  --warning-foreground: oklch(0.2 0.03 75);
-  --border: oklch(0.91 0.006 260);
-  --input: oklch(0.91 0.006 260);
-  --ring: oklch(0.6 0.13 165);
-  --chart-1: oklch(0.24 0.05 262);
-  --chart-2: oklch(0.55 0.15 150);
-  --chart-3: oklch(0.65 0.16 75);
-  --chart-4: oklch(0.55 0.22 15);
-  --chart-5: oklch(0.5 0.015 260);
-  --radius: 0.75rem;
-  --sidebar: oklch(1 0 0);
-  --sidebar-foreground: oklch(0.22 0.015 260);
-  --sidebar-primary: oklch(0.24 0.05 262);
-  --sidebar-primary-foreground: oklch(0.99 0 0);
-  --sidebar-accent: oklch(0.96 0.005 75);
-  --sidebar-accent-foreground: oklch(0.22 0.015 260);
-  --sidebar-border: oklch(0.91 0.006 260);
-  --sidebar-ring: oklch(0.6 0.13 165);
+  --radius: 0.625rem;
+
+  /* Surfaces: a barely-cool paper canvas with pure-white panels floating
+     on it. The 2% luminance gap is what makes panels read as objects. */
+  --canvas: oklch(0.9785 0.0025 264);
+  --surface: oklch(1 0 0);
+  --surface-sunken: oklch(0.9645 0.0035 264);
+  --surface-hover: oklch(0.9705 0.003 264);
+
+  /* Ink: the primary action colour. Near-black, faintly blue. */
+  --ink: oklch(0.205 0.016 264);
+  --ink-foreground: oklch(0.995 0 0);
+
+  /* Text ramp: four steps, each one a deliberate level of the hierarchy. */
+  --fg: oklch(0.205 0.016 264);
+  --fg-muted: oklch(0.452 0.014 264);
+  --fg-subtle: oklch(0.585 0.012 264);
+  --fg-faint: oklch(0.712 0.009 264);
+
+  /* Lines: hairline for structure, strong for inputs and emphasis. */
+  --line: oklch(0.918 0.004 264);
+  --line-strong: oklch(0.862 0.006 264);
+
+  /* Brand indigo: links, focus, selection, active nav, data. */
+  --brand: oklch(0.505 0.183 265);
+  --brand-hover: oklch(0.448 0.183 265);
+  --brand-soft: oklch(0.958 0.021 265);
+  --brand-line: oklch(0.886 0.048 265);
+  --brand-foreground: oklch(0.995 0 0);
+
+  --shadow-tint-a: oklch(0.205 0.016 264 / 0.05);
+  --shadow-tint-b: oklch(0.205 0.016 264 / 0.07);
+  --shadow-tint-c: oklch(0.205 0.016 264 / 0.09);
+  --shadow-tint-d: oklch(0.205 0.016 264 / 0.12);
+
+  /* ---- shadcn aliases ------------------------------------------------ */
+  --background: var(--canvas);
+  --foreground: var(--fg);
+  --card: var(--surface);
+  --card-foreground: var(--fg);
+  --popover: var(--surface);
+  --popover-foreground: var(--fg);
+  --primary: var(--ink);
+  --primary-foreground: var(--ink-foreground);
+  --secondary: oklch(0.955 0.004 264);
+  --secondary-foreground: oklch(0.31 0.016 264);
+  --muted: var(--surface-sunken);
+  --muted-foreground: var(--fg-muted);
+  --accent: var(--brand-soft);
+  --accent-foreground: var(--brand-hover);
+  --destructive: oklch(0.545 0.208 25);
+  --destructive-foreground: oklch(0.995 0 0);
+  --success: oklch(0.525 0.128 156);
+  --success-foreground: oklch(0.995 0 0);
+  --success-soft: oklch(0.955 0.032 156);
+  --warning: oklch(0.665 0.148 68);
+  --warning-foreground: oklch(0.235 0.042 68);
+  --warning-soft: oklch(0.965 0.042 82);
+  --border: var(--line);
+  --input: var(--line-strong);
+  --ring: var(--brand);
+
+  --chart-1: oklch(0.505 0.183 265);
+  --chart-2: oklch(0.525 0.128 156);
+  --chart-3: oklch(0.665 0.148 68);
+  --chart-4: oklch(0.545 0.208 25);
+  --chart-5: oklch(0.585 0.012 264);
+
+  /* Sidebar sits *on* the canvas, not on white — it recedes so content
+     leads. This single choice does most of the work of an app shell. */
+  --sidebar: oklch(0.9705 0.003 264);
+  --sidebar-foreground: var(--fg);
+  --sidebar-primary: var(--ink);
+  --sidebar-primary-foreground: var(--ink-foreground);
+  --sidebar-accent: oklch(1 0 0);
+  --sidebar-accent-foreground: var(--fg);
+  --sidebar-border: var(--line);
+  --sidebar-ring: var(--brand);
 }
 
+/* ==========================================================================
+   Dark theme — true neutral dark, not navy. Panels lift by luminance,
+   lines are low-alpha white so they read on every surface depth.
+   ========================================================================== */
 .dark {
-  /* Deep navy-black background, slightly lighter navy cards */
-  --background: oklch(0.16 0.02 262);
-  --foreground: oklch(0.96 0.005 75);
-  --card: oklch(0.2 0.025 262);
-  --card-foreground: oklch(0.96 0.005 75);
-  --popover: oklch(0.2 0.025 262);
-  --popover-foreground: oklch(0.96 0.005 75);
-  --primary: oklch(0.62 0.15 258);
-  --primary-foreground: oklch(0.99 0 0);
-  --secondary: oklch(0.26 0.02 262);
-  --secondary-foreground: oklch(0.85 0.01 260);
-  --muted: oklch(0.26 0.02 262);
-  --muted-foreground: oklch(0.65 0.015 260);
-  --accent: oklch(0.28 0.05 165);
-  --accent-foreground: oklch(0.85 0.09 165);
-  --destructive: oklch(0.65 0.19 15);
-  --destructive-foreground: oklch(0.99 0 0);
-  --success: oklch(0.65 0.16 150);
-  --success-foreground: oklch(0.12 0.03 150);
-  --warning: oklch(0.72 0.15 75);
-  --warning-foreground: oklch(0.15 0.03 75);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 12%);
-  --ring: oklch(0.65 0.16 150);
-  --chart-1: oklch(0.62 0.15 258);
-  --chart-2: oklch(0.65 0.16 150);
-  --chart-3: oklch(0.72 0.15 75);
-  --chart-4: oklch(0.65 0.19 15);
-  --chart-5: oklch(0.65 0.015 260);
-  --sidebar: oklch(0.19 0.022 262);
-  --sidebar-foreground: oklch(0.96 0.005 75);
-  --sidebar-primary: oklch(0.62 0.15 258);
-  --sidebar-primary-foreground: oklch(0.99 0 0);
-  --sidebar-accent: oklch(0.26 0.02 262);
-  --sidebar-accent-foreground: oklch(0.96 0.005 75);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.65 0.16 150);
+  --canvas: oklch(0.155 0.006 264);
+  --surface: oklch(0.192 0.007 264);
+  --surface-sunken: oklch(0.138 0.006 264);
+  --surface-hover: oklch(0.228 0.008 264);
+
+  --ink: oklch(0.97 0.002 264);
+  --ink-foreground: oklch(0.165 0.008 264);
+
+  --fg: oklch(0.965 0.002 264);
+  --fg-muted: oklch(0.715 0.012 264);
+  --fg-subtle: oklch(0.598 0.012 264);
+  --fg-faint: oklch(0.472 0.011 264);
+
+  --line: oklch(1 0 0 / 0.09);
+  --line-strong: oklch(1 0 0 / 0.16);
+
+  --brand: oklch(0.678 0.163 265);
+  --brand-hover: oklch(0.735 0.153 265);
+  --brand-soft: oklch(0.298 0.078 265);
+  --brand-line: oklch(0.398 0.108 265);
+  --brand-foreground: oklch(0.13 0.02 265);
+
+  --shadow-tint-a: oklch(0 0 0 / 0.24);
+  --shadow-tint-b: oklch(0 0 0 / 0.32);
+  --shadow-tint-c: oklch(0 0 0 / 0.4);
+  --shadow-tint-d: oklch(0 0 0 / 0.55);
+
+  --background: var(--canvas);
+  --foreground: var(--fg);
+  --card: var(--surface);
+  --card-foreground: var(--fg);
+  --popover: oklch(0.212 0.008 264);
+  --popover-foreground: var(--fg);
+  --primary: var(--ink);
+  --primary-foreground: var(--ink-foreground);
+  --secondary: oklch(0.248 0.008 264);
+  --secondary-foreground: oklch(0.918 0.004 264);
+  --muted: oklch(0.242 0.008 264);
+  --muted-foreground: var(--fg-muted);
+  --accent: var(--brand-soft);
+  --accent-foreground: oklch(0.878 0.062 265);
+  --destructive: oklch(0.658 0.192 25);
+  --destructive-foreground: oklch(0.995 0 0);
+  --success: oklch(0.688 0.148 156);
+  --success-foreground: oklch(0.145 0.03 156);
+  --success-soft: oklch(0.288 0.062 156);
+  --warning: oklch(0.762 0.142 72);
+  --warning-foreground: oklch(0.185 0.032 72);
+  --warning-soft: oklch(0.312 0.062 72);
+  --border: var(--line);
+  --input: var(--line-strong);
+  --ring: var(--brand);
+
+  --chart-1: oklch(0.678 0.163 265);
+  --chart-2: oklch(0.688 0.148 156);
+  --chart-3: oklch(0.762 0.142 72);
+  --chart-4: oklch(0.658 0.192 25);
+  --chart-5: oklch(0.598 0.012 264);
+
+  --sidebar: oklch(0.138 0.006 264);
+  --sidebar-foreground: var(--fg);
+  --sidebar-primary: var(--brand);
+  --sidebar-primary-foreground: oklch(0.995 0 0);
+  --sidebar-accent: oklch(0.222 0.008 264);
+  --sidebar-accent-foreground: var(--fg);
+  --sidebar-border: var(--line);
+  --sidebar-ring: var(--brand);
 }
 
+/* ==========================================================================
+   Base
+   ========================================================================== */
 @layer base {
   * {
-    @apply border-border outline-ring/50;
+    @apply border-border;
   }
-  body {
-    @apply bg-background text-foreground;
-  }
+
   html {
     @apply font-sans;
+    -webkit-tap-highlight-color: transparent;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    /* cv11: single-storey a in UI sizes. ss01: disambiguated punctuation.
+       Both make Inter read cleaner at 12–14px. */
+    font-feature-settings: "cv11", "ss01";
+    font-variant-ligatures: contextual common-ligatures;
+  }
+
+  /* Headings default to the UI face; the editorial serif is opt-in. */
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* Baseline focus ring for anything that does not opt into its own. Written
+     as plain CSS rather than @apply — see the note on .focus-ring below. */
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: color-mix(in oklch, var(--brand) 22%, transparent);
+    color: var(--fg);
+  }
+
+  /* Numerals in data contexts must not shift width between renders. */
+  th, td, time, kbd, [data-numeric] {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Thin, self-effacing scrollbars — Linear/Figma convention. */
+  @supports (scrollbar-width: thin) {
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: var(--line-strong) transparent;
+    }
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background-color: var(--line-strong);
+    border: 3px solid transparent;
+    border-radius: 999px;
+    background-clip: content-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: var(--fg-faint);
   }
 }
 
+/* ==========================================================================
+   Utilities
+   ========================================================================== */
+
+/* The single focus treatment for the whole product.
+   --------------------------------------------------------------------------
+   This must be plain CSS, not `focus-visible:outline-2 outline-ring`. In
+   Tailwind v4 the outline-width utilities emit
+   `outline-style: var(--tw-outline-style)`, and the unconditional
+   `outline-none` that every shadcn control carries sets that variable to
+   `none` on the same element. The focus variant then raises the width of an
+   outline whose style is still `none`, so the ring renders invisible — the
+   control looks focusable and silently is not.
+
+   Declaring the shorthand directly sets style, width and colour together and
+   cannot be defeated by a sibling utility. */
+@utility focus-ring {
+  &:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+}
+
+/* For controls whose focus ring must sit inside the bounds — full-bleed rows,
+   nav items and anything clipped by an overflow-hidden parent. */
+@utility focus-ring-inset {
+  &:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: -2px;
+  }
+}
+
+@utility focus-ring-field {
+  &:focus-visible {
+    outline: 2px solid color-mix(in oklch, var(--brand) 35%, transparent);
+    outline-offset: -1px;
+  }
+}
+
+/* Destructive focus. Declared as its own shorthand rather than layering an
+   outline-color utility on top of .focus-ring, so the red never depends on
+   which of the two Tailwind happens to emit last. */
+@utility focus-ring-destructive {
+  &:focus-visible {
+    outline: 2px solid var(--destructive);
+    outline-offset: 2px;
+  }
+}
+
+@utility focus-ring-destructive-field {
+  &:focus-visible {
+    outline: 2px solid color-mix(in oklch, var(--destructive) 40%, transparent);
+    outline-offset: -1px;
+  }
+}
+
+/* Editorial display type. Serif, optically sized, for marketing + auth. */
+@utility font-display {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+}
+
+/* The micro-label. Mono, uppercase, wide-tracked — the single most
+   reliable signal that a human typographer touched the screen. */
+@utility eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  line-height: 1;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Hairline grid, for dark panels and hero backdrops. Two 1px lines at
+   very low alpha; reads as engineering paper, not as decoration. */
+@utility bg-grid {
+  background-image: linear-gradient(
+      to right,
+      color-mix(in oklch, currentColor 7%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      color-mix(in oklch, currentColor 7%, transparent) 1px,
+      transparent 1px
+    );
+  background-size: 64px 64px;
+}
+
+@utility bg-dots {
+  background-image: radial-gradient(
+    color-mix(in oklch, currentColor 14%, transparent) 1px,
+    transparent 0
+  );
+  background-size: 20px 20px;
+}
+
+/* Fades content into its container edge — used on logo rows and
+   horizontally scrolling regions instead of a hard clip. */
+@utility mask-fade-x {
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 8%,
+    black 92%,
+    transparent
+  );
+}
+
+@utility mask-fade-b {
+  mask-image: linear-gradient(to bottom, black 55%, transparent);
+}
+
+/* A panel that reads as a physical object: hairline, faint inner
+   highlight along the top edge, one soft shadow. */
+@utility panel {
+  background-color: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Inset top highlight used on dark surfaces to suggest a lit edge. */
+@utility ring-inset-highlight {
+  box-shadow: inset 0 1px 0 0 oklch(1 0 0 / 0.06);
+}
+
+/* ==========================================================================
+   Motion
+   ========================================================================== */
+@keyframes df-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: df-marquee 42s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ==========================================================================
+   Print — documents are the product, so printing must be first-class.
+   ========================================================================== */
 @media print {
   .app-sidebar,
   .app-topbar,
@@ -162,5 +545,61 @@
   }
   body {
     background: white !important;
+    color: black !important;
+  }
+  [data-slot="card"] {
+    border: none !important;
+    box-shadow: none !important;
+  }
+
+  /* ---- Résumé sheet ----------------------------------------------------
+     The preview renders the sheet at exact page dimensions and scales it
+     with a transform for on-screen zoom. For print every wrapper is
+     stripped back to nothing and the transform is removed, so the element
+     the browser rasterises is the same one, at 1:1, with no chrome around
+     it. That is what makes Print → Save as PDF match the preview exactly.
+     Paper size itself comes from an @page rule the preview injects.       */
+  [data-preview-pane] {
+    display: block !important;
+    overflow: visible !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: white !important;
+    box-shadow: none !important;
+  }
+  [data-paper-viewport] {
+    overflow: visible !important;
+    padding: 0 !important;
+    background: white !important;
+  }
+  [data-paper-frame] {
+    width: auto !important;
+    height: auto !important;
+    margin: 0 !important;
+  }
+  [data-resume-sheet] {
+    position: static !important;
+    transform: none !important;
+    width: auto !important;
+    min-height: 0 !important;
+    box-shadow: none !important;
+  }
+
+  /* Backgrounds and accent rules are part of the design, not decoration. */
+  [data-resume-sheet] * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* Never strand a heading or split an entry across a page boundary. */
+  [data-resume-sheet] h1,
+  [data-resume-sheet] h2,
+  [data-resume-sheet] h3 {
+    break-after: avoid;
+    break-inside: avoid;
+  }
+  [data-resume-sheet] article,
+  [data-resume-sheet] li {
+    break-inside: avoid;
   }
 }

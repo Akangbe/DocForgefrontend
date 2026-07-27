@@ -25,8 +25,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   if (isLoading || !isAuthenticated) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-background">
-        <div className="size-6 animate-spin rounded-full border-2 border-primary border-t-transparent" />
+      <div
+        role="status"
+        aria-label="Loading"
+        className="flex min-h-screen items-center justify-center bg-background"
+      >
+        <div className="size-5 animate-spin rounded-full border-2 border-line border-t-brand" />
       </div>
     );
   }
@@ -36,8 +40,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <Sidebar />
       <div className="flex min-w-0 flex-1 flex-col">
         <Topbar onOpenCommandPalette={() => setCommandOpen(true)} />
-        <main className="flex-1 px-4 py-6 sm:px-6 lg:px-8">
-          <div className="mx-auto w-full max-w-7xl">{children}</div>
+        <main className="flex-1 px-4 py-8 sm:px-6 lg:px-8">
+          <div className="mx-auto w-full max-w-336">{children}</div>
         </main>
       </div>
       <CommandPalette open={commandOpen} onOpenChange={setCommandOpen} />

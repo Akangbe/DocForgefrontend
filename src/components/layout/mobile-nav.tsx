@@ -28,8 +28,8 @@ export function MobileNav() {
           <Menu className="size-5" />
         </Button>
       </SheetTrigger>
-      <SheetContent side="left" className="w-72 p-0">
-        <SheetHeader className="h-14 justify-center border-b border-border px-4">
+      <SheetContent side="left" className="w-68 bg-sidebar p-0">
+        <SheetHeader className="h-14 justify-center border-b border-line px-4">
           <SheetTitle asChild>
             <Logo href="/dashboard" />
           </SheetTitle>
