@@ -8,7 +8,10 @@
 FROM node:22-alpine AS deps
 WORKDIR /app
 COPY package.json package-lock.json ./
-RUN npm ci
+# The lockfile is written by npm 11. The npm 10 bundled with node 22 wrongly
+# rejects it ("Missing: @emnapi/... from lock file", from Tailwind v4's
+# optional wasm packages), so install with the npm used in development.
+RUN npm install -g npm@11.6.2 --no-audit --no-fund && npm ci --no-audit --no-fund
 
 FROM node:22-alpine AS build
 WORKDIR /app
