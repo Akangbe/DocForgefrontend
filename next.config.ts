@@ -9,6 +9,8 @@ dns.setDefaultResultOrder("ipv4first");
 const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "https://docfoge-u0rs.onrender.com";
 
 const nextConfig: NextConfig = {
+  // Self-contained server bundle for the Docker image (see Dockerfile).
+  output: "standalone",
   async rewrites() {
     return [
       {

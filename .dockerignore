@@ -1,0 +1,10 @@
+node_modules
+.next
+.git
+.claude
+.env*
+*.tsbuildinfo
+live-spec.json
+npm-debug.log*
+Dockerfile
+.dockerignore
