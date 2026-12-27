@@ -8,6 +8,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { ErrorState } from "@/components/shared/error-state";
 import { PlanBadge, SubscriptionStatusBadge } from "@/components/shared/status-badge";
 import { useSubscription } from "@/features/subscription/hooks";
+import { UsageMeter } from "@/features/subscription/usage-meter";
 import { formatDate } from "@/utils/format";
 
 /**
@@ -62,6 +63,8 @@ export function SubscriptionSummaryCard() {
           )}
         </div>
       </div>
+
+      <UsageMeter variant="full" className="w-full sm:max-w-xs" />
 
       <Button
         asChild

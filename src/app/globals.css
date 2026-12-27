@@ -537,7 +537,10 @@
 @media print {
   .app-sidebar,
   .app-topbar,
-  .no-print {
+  .no-print,
+  /* Dev-only floating overlays (React Query devtools, Next.js indicator). */
+  .tsqd-parent-container,
+  nextjs-portal {
     display: none !important;
   }
   main {

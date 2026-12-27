@@ -6,7 +6,7 @@ import { Maximize2, Minus, Palette, Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
-import { PaperSheet, PAPER_SIZES } from "./templates/paper";
+import { PaperSheet, PAPER_SIZES, pageRule } from "./templates/paper";
 import type { ResumeDocument } from "./templates/parse-resume";
 import { templateMeta, type AccentId, type TemplateId } from "./templates/registry";
 import { ResumeDocumentView } from "./templates/resume-document";
@@ -77,8 +77,8 @@ export function ResumePreview({
     >
       {/* Drives the printer's physical page size from the chosen paper, so
           Print → Save as PDF produces a correctly-sized document rather than
-          whatever the browser last defaulted to. */}
-      <style>{`@media print{@page{size:${PAPER_SIZES[paper].css};margin:0}}`}</style>
+          whatever the browser last defaulted to, with margins on pages 2+. */}
+      <style>{pageRule(paper)}</style>
 
       <div className="no-print flex h-11 shrink-0 items-center gap-2 border-b border-line bg-surface-sunken/50 pr-2 pl-4">
         <h2 className="text-[0.8125rem] font-semibold tracking-[-0.008em] text-fg">

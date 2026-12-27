@@ -6,14 +6,11 @@ import { useRouter } from "next/navigation";
 import {
   ArrowLeft,
   Columns2,
+  Crosshair,
   Download,
   Eye,
-  FileSearch2,
-  Loader2,
   Pencil,
-  Printer,
   Sparkles,
-  Target,
   Trash2,
 } from "lucide-react";
 import toast from "react-hot-toast";
@@ -26,15 +23,14 @@ import { AutosaveIndicator } from "@/components/shared/autosave-indicator";
 import { ConfirmDialog } from "@/components/shared/confirm-dialog";
 import { CopyButton } from "@/components/shared/copy-button";
 import { useAutosave } from "@/hooks/use-autosave";
+import { usePdfDownload } from "@/hooks/use-pdf-download";
 import {
   useDeleteResume,
-  useExportResumePdf,
   useUpdateResume,
 } from "@/features/resumes/hooks";
-import { AtsReviewDialog } from "@/features/resumes/ats-review-dialog";
-import { JobMatchDialog } from "@/features/resumes/job-match-dialog";
-import { TailorDialog } from "@/features/resumes/tailor-dialog";
+import { AssistantPanel } from "@/features/resumes/assistant-panel";
 import { ResumePreview } from "@/features/resumes/resume-preview";
+import { TailorDialog } from "@/features/resumes/tailor-dialog";
 import { DesignDialog } from "@/features/resumes/templates/template-picker";
 import { useParsedResume } from "@/features/resumes/templates/resume-document";
 import { useResumeStyle } from "@/features/resumes/templates/use-resume-template";
@@ -50,19 +46,17 @@ export function ResumeEditor({ resume }: { resume: ResumeResponse }) {
   const [title, setTitle] = React.useState(resume.title ?? "");
   const [content, setContent] = React.useState(resume.content ?? "");
   const [pane, setPane] = React.useState<Pane>("split");
+  const [assistantOpen, setAssistantOpen] = React.useState(true);
 
-  const [tailorOpen, setTailorOpen] = React.useState(false);
-  const [atsOpen, setAtsOpen] = React.useState(false);
-  const [jobMatchOpen, setJobMatchOpen] = React.useState(false);
   const [deleteOpen, setDeleteOpen] = React.useState(false);
   const [designOpen, setDesignOpen] = React.useState(false);
+  const [tailorOpen, setTailorOpen] = React.useState(false);
 
   const { style, update: updateStyle } = useResumeStyle(resume.id!);
   const doc = useParsedResume(content);
 
   const updateResume = useUpdateResume(resume.id!);
   const deleteResume = useDeleteResume();
-  const exportPdf = useExportResumePdf();
 
   const { status } = useAutosave({
     value: { title, content },
@@ -88,17 +82,13 @@ export function ResumeEditor({ resume }: { resume: ResumeResponse }) {
     }
   }
 
-  async function handleExportPdf() {
-    try {
-      const { url } = await exportPdf.mutateAsync(resume.id!);
-      if (url) {
-        window.open(url, "_blank", "noopener,noreferrer");
-        toast.success("PDF exported");
-      }
-    } catch (error) {
-      showApiErrorToast(error);
-    }
-  }
+  /* Renders the preview DOM through the print engine — see usePdfDownload
+     for why the server export endpoint cannot be used here. */
+  const handleDownloadPdf = usePdfDownload({
+    title,
+    content,
+    fallbackName: "Resume",
+  });
 
   return (
     <div className="flex min-h-[calc(100vh-8.5rem)] flex-col gap-4">
@@ -135,35 +125,32 @@ export function ResumeEditor({ resume }: { resume: ResumeResponse }) {
           <div className="flex flex-wrap items-center gap-1.5">
             <PaneToggle pane={pane} onChange={setPane} />
             <span aria-hidden className="mx-0.5 hidden h-5 w-px bg-line lg:block" />
-            <Button variant="outline" size="sm" onClick={() => setJobMatchOpen(true)}>
-              <Target className="size-3.5" />
-              Job match
-            </Button>
-            <Button variant="outline" size="sm" onClick={() => setAtsOpen(true)}>
-              <FileSearch2 className="size-3.5" />
-              ATS review
-            </Button>
-            <Button variant="outline" size="sm" onClick={() => setTailorOpen(true)}>
-              <Sparkles className="size-3.5" />
-              Tailor
-            </Button>
-            <CopyButton value={content} label="Copy" />
             <Button
               variant="outline"
               size="sm"
-              onClick={handleExportPdf}
-              disabled={exportPdf.isPending}
+              aria-pressed={assistantOpen}
+              onClick={() => setAssistantOpen((open) => !open)}
+              className={cn(assistantOpen && "border-brand/30 bg-brand/10 text-brand")}
             >
-              {exportPdf.isPending ? (
-                <Loader2 className="size-3.5 animate-spin" />
-              ) : (
-                <Download className="size-3.5" />
-              )}
-              Export
+              <Sparkles className="size-3.5" />
+              Assistant
             </Button>
-            <Button variant="outline" size="sm" onClick={() => window.print()}>
-              <Printer className="size-3.5" />
-              Print
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => setTailorOpen(true)}
+              title="Create a copy of this resume tailored to a job description"
+            >
+              <Crosshair className="size-3.5" />
+              Tailor
+            </Button>
+            <CopyButton value={content} label="Copy" />
+            {/* One action, not two. The browser's print dialog is both "save
+                as PDF" and "send to printer", so a separate Print button
+                would fire exactly the same code path. */}
+            <Button variant="outline" size="sm" onClick={handleDownloadPdf}>
+              <Download className="size-3.5" />
+              Download PDF
             </Button>
             <Button
               variant="outline"
@@ -178,61 +165,81 @@ export function ResumeEditor({ resume }: { resume: ResumeResponse }) {
       </div>
 
       {/* ----------------------------------------------------- workspace */}
-      <div
-        className={cn(
-          "grid min-h-0 flex-1 gap-4",
-          pane === "split" && "lg:grid-cols-2",
-          "print:block"
-        )}
-      >
-        {/* Editor shows for `edit` and `split`. On small screens `split`
-            collapses to the editor alone, so no second copy is needed. */}
+      <div className="flex min-h-0 flex-1 flex-col gap-4 lg:flex-row print:block">
         <div
           className={cn(
-            "no-print flex min-h-0 flex-col overflow-hidden rounded-xl border border-line bg-surface shadow-xs",
-            pane === "preview" && "hidden"
+            "grid min-h-0 flex-1 gap-4",
+            pane === "split" && "lg:grid-cols-2",
+            "print:block"
           )}
         >
-          <div className="flex h-11 shrink-0 items-center justify-between gap-2 border-b border-line bg-surface-sunken/50 px-4">
-            <h2 className="text-[0.8125rem] font-semibold tracking-[-0.008em] text-fg">
-              Markdown
-            </h2>
-            <span className="text-xs text-fg-subtle tabular">
-              {content.length.toLocaleString()} / 50,000
-            </span>
+          {/* Editor shows for `edit` and `split`. On small screens `split`
+              collapses to the editor alone, so no second copy is needed. */}
+          <div
+            className={cn(
+              "no-print flex min-h-0 flex-col overflow-hidden rounded-xl border border-line bg-surface shadow-xs",
+              pane === "preview" && "hidden"
+            )}
+          >
+            <div className="flex h-11 shrink-0 items-center justify-between gap-2 border-b border-line bg-surface-sunken/50 px-4">
+              <h2 className="text-[0.8125rem] font-semibold tracking-[-0.008em] text-fg">
+                Markdown
+              </h2>
+              <span className="text-xs text-fg-subtle tabular">
+                {content.length.toLocaleString()} / 50,000
+              </span>
+            </div>
+            <Textarea
+              value={content}
+              onChange={(e) => setContent(e.target.value)}
+              placeholder={
+                "# Your Name\nSenior Product Manager | you@example.com | Berlin\n\n## Summary\n…\n\n## Experience\n\n### Product Manager — Company\n2021 – Present\n- Achievement\n"
+              }
+              maxLength={50000}
+              aria-label="Resume content in Markdown"
+              spellCheck
+              className="min-h-0 flex-1 resize-none rounded-none border-0 bg-transparent p-4 font-mono text-[0.8125rem] leading-[1.75] shadow-none focus-visible:outline-none"
+            />
           </div>
-          <Textarea
-            value={content}
-            onChange={(e) => setContent(e.target.value)}
-            placeholder={
-              "# Your Name\nSenior Product Manager | you@example.com | Berlin\n\n## Summary\n…\n\n## Experience\n\n### Product Manager — Company\n2021 – Present\n- Achievement\n"
-            }
-            maxLength={50000}
-            aria-label="Resume content in Markdown"
-            spellCheck
-            className="min-h-0 flex-1 resize-none rounded-none border-0 bg-transparent p-4 font-mono text-[0.8125rem] leading-[1.75] shadow-none focus-visible:outline-none"
+
+          {/* `print:flex!` guarantees the sheet is in the document even when the
+              user prints from the Edit pane — an !important display in the print
+              media query is the only form that reliably beats `hidden`. */}
+          <ResumePreview
+            doc={doc}
+            name={title}
+            template={style.template}
+            accent={style.accent}
+            paper={style.paper}
+            onOpenDesign={() => setDesignOpen(true)}
+            className={cn(
+              "print:flex!",
+              pane === "edit" && "hidden",
+              pane === "split" && "hidden lg:flex"
+            )}
           />
         </div>
 
-        {/* `print:flex!` guarantees the sheet is in the document even when the
-            user prints from the Edit pane — an !important display in the print
-            media query is the only form that reliably beats `hidden`. */}
-        <ResumePreview
-          doc={doc}
-          name={title}
-          template={style.template}
-          accent={style.accent}
-          paper={style.paper}
-          onOpenDesign={() => setDesignOpen(true)}
-          className={cn(
-            "print:flex!",
-            pane === "edit" && "hidden",
-            pane === "split" && "hidden lg:flex"
-          )}
-        />
+        {/* Stacks below the workspace on small screens, docks to the right
+            from `lg` up. A dedicated mobile treatment (bottom sheet or a
+            tab alongside Edit/Split/Preview) is tracked separately — this
+            stacked block is the correct, honest baseline until then. */}
+        {assistantOpen && (
+          <div className="no-print flex min-h-0 max-h-128 flex-col overflow-hidden rounded-xl border border-line bg-surface shadow-xs lg:max-h-none lg:w-80 lg:shrink-0 xl:w-96">
+            <AssistantPanel
+              resumeId={resume.id!}
+              content={content}
+              onApplyContent={setContent}
+              onClose={() => setAssistantOpen(false)}
+              className="h-full"
+            />
+          </div>
+        )}
       </div>
 
       {/* -------------------------------------------------------- modals */}
+      <TailorDialog resumeId={resume.id!} open={tailorOpen} onOpenChange={setTailorOpen} />
+
       <DesignDialog
         open={designOpen}
         onOpenChange={setDesignOpen}
@@ -242,13 +249,6 @@ export function ResumeEditor({ resume }: { resume: ResumeResponse }) {
         accent={style.accent}
         paper={style.paper}
         onChange={updateStyle}
-      />
-      <TailorDialog resumeId={resume.id!} open={tailorOpen} onOpenChange={setTailorOpen} />
-      <AtsReviewDialog resumeId={resume.id!} open={atsOpen} onOpenChange={setAtsOpen} />
-      <JobMatchDialog
-        resumeId={resume.id!}
-        open={jobMatchOpen}
-        onOpenChange={setJobMatchOpen}
       />
       <ConfirmDialog
         open={deleteOpen}

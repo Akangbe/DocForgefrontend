@@ -1,15 +1,23 @@
 "use client";
 
 import * as React from "react";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { MutationCache, QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
 
 import { extractApiError } from "@/lib/http";
 
 export function QueryProvider({ children }: { children: React.ReactNode }) {
-  const [client] = React.useState(
-    () =>
-      new QueryClient({
+  const [client] = React.useState(() => {
+    /* Any mutation may have spent an AI generation (generate, tailor, import,
+       ATS review, assistant), so the usage meter re-fetches after each one,
+       including failures, since a 402 limit error means the meter is stale too.
+       One small GET; cheaper than wiring every AI hook by hand. */
+    const queryClient: QueryClient = new QueryClient({
+        mutationCache: new MutationCache({
+          onSettled: () => {
+            queryClient.invalidateQueries({ queryKey: ["subscription", "usage"] });
+          },
+        }),
         defaultOptions: {
           queries: {
             staleTime: 30_000,
@@ -24,8 +32,9 @@ export function QueryProvider({ children }: { children: React.ReactNode }) {
             retry: false,
           },
         },
-      })
-  );
+      });
+    return queryClient;
+  });
 
   return (
     <QueryClientProvider client={client}>

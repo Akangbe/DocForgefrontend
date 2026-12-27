@@ -181,6 +181,19 @@ function looksLikeMeta(line: string): boolean {
   return DATE_LINE_RE.test(text) && !/[.!?]\s/.test(text);
 }
 
+/** "**Title**" alone, or "**Title** — rest" / "**Title**, rest" / "**Title** | rest". */
+function isBoldEntryLine(line: string): boolean {
+  return /^\*\*[^*]+\*\*\s*(?:(?:—|–|-|\||·|,|at\b)\s*.*)?$/i.test(line);
+}
+
+/** A short name-like line: no sentence punctuation, no date, not a bullet. */
+function looksLikeOrg(line: string): boolean {
+  const text = stripInlineMarks(line);
+  if (!text || text.length > 80 || isBullet(line)) return false;
+  if (/[.!?:]\s|[.!?:]$/.test(text)) return false;
+  return !looksLikeMeta(line);
+}
+
 function isBullet(line: string): boolean {
   return /^\s*([-*+]|\d+[.)])\s+/.test(line);
 }
@@ -209,8 +222,34 @@ function entryHasContent(entry: ResumeEntry): boolean {
 
 /* ----------------------------------------------------------------- parser */
 
+/**
+ * Generators frequently return the whole document wrapped in a fenced code
+ * block — ```markdown … ``` — and that fence is not part of the résumé. Left
+ * in, the opening fence is read as the very first line of the preamble and
+ * becomes the candidate's name.
+ *
+ * Only a fence that wraps the *entire* document is removed, so a genuine code
+ * sample inside a résumé is left alone.
+ */
+function unwrapCodeFence(source: string): string {
+  const trimmed = source.trim();
+  if (!trimmed.startsWith("```")) return source;
+
+  const lines = trimmed.split("\n");
+  const opening = lines[0].trim();
+
+  /* The opening line must be the fence alone, optionally with a language. */
+  if (!/^`{3,}[a-zA-Z0-9_-]*$/.test(opening)) return source;
+
+  let end = lines.length - 1;
+  while (end > 0 && lines[end].trim() === "") end--;
+
+  const hasClosing = end > 0 && /^`{3,}$/.test(lines[end].trim());
+  return lines.slice(1, hasClosing ? end : undefined).join("\n");
+}
+
 export function parseResume(markdown: string): ResumeDocument {
-  const source = (markdown ?? "").replace(/\r\n?/g, "\n");
+  const source = unwrapCodeFence((markdown ?? "").replace(/\r\n?/g, "\n"));
   const lines = source.split("\n");
 
   const doc: ResumeDocument = {
@@ -249,6 +288,12 @@ export function parseResume(markdown: string): ResumeDocument {
     if (structured.length > 0 || contacts.length > 1) {
       const items = [...contacts];
 
+      /* Generated rows sometimes repeat the name first ("Jane Doe | +234…"),
+         which templates would then print a second time as the headline. */
+      if (doc.name && items[0]?.kind === "text" && sameText(items[0].value, doc.name)) {
+        items.shift();
+      }
+
       /* Contact rows very often lead with the job title —
          "Senior PM | Berlin | me@example.com". That first plain fragment is
          the headline, not a contact detail, and templates set it far more
@@ -260,6 +305,8 @@ export function parseResume(markdown: string): ResumeDocument {
       doc.contacts.push(...items);
     } else if (!doc.name) {
       doc.name = stripInlineMarks(cleaned);
+    } else if (sameText(stripInlineMarks(cleaned), doc.name)) {
+      continue;
     } else if (!doc.headline) {
       doc.headline = stripInlineMarks(cleaned);
     } else {
@@ -339,6 +386,33 @@ export function parseResume(markdown: string): ResumeDocument {
       continue;
     }
 
+    /* The other common way to write an entry: a bold title line instead of a
+       ### heading — "**Product Manager**" (company and dates on the lines
+       below) or "**Product Manager** — Northwind". Models switch between the
+       two, and people editing by hand use both, so either opens an entry. */
+    if (section && SPLITTABLE_KINDS.includes(section.kind) && isBoldEntryLine(trimmed)) {
+      flushEntry();
+      const { title, org } = splitTitleAndOrg(trimmed, section.kind);
+      entry = { ...emptyEntry(), title, org };
+      continue;
+    }
+
+    /* "**Title**" then "Company" on its own line: the short plain line right
+       under a title with no organisation yet is the organisation. */
+    if (
+      entry &&
+      !entry.org &&
+      !entry.meta &&
+      !entry.bullets.length &&
+      !entry.body.length &&
+      section &&
+      SPLITTABLE_KINDS.includes(section.kind) &&
+      looksLikeOrg(trimmed)
+    ) {
+      entry.org = stripInlineMarks(trimmed);
+      continue;
+    }
+
     if (isBullet(trimmed)) {
       flushParagraph();
       const text = bulletText(trimmed);
@@ -384,7 +458,9 @@ export function skillTags(section: ResumeSection): string[] {
       /* Never split on "/" — it is part of the skill far more often than it
          is a separator: A/B testing, CI/CD, TCP/IP, React/Next.js. */
       .split(/\s*(?:,|;|\||·|•)\s*/)
-      .map((t) => stripInlineMarks(t))
+      /* A list written as a sentence ends in a full stop that isn't part of
+         the last skill ("…, stakeholder reporting."). "Node.js" keeps its dot. */
+      .map((t) => stripInlineMarks(t).replace(/\.+$/, ""))
       .filter(Boolean);
   });
 
@@ -405,4 +481,9 @@ export function sectionsExcluding(
   kinds: SectionKind[]
 ): ResumeSection[] {
   return doc.sections.filter((s) => !kinds.includes(s.kind));
+}
+
+function sameText(a: string, b: string): boolean {
+  const norm = (v: string) => v.replace(/\s+/g, " ").trim().toLowerCase();
+  return norm(a) === norm(b);
 }

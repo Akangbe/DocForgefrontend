@@ -14,6 +14,11 @@ export type RefreshTokenRequest = Schemas["RefreshTokenRequest"];
 
 export type ProfileResponse = Schemas["ProfileResponse"];
 export type UpdateProfileRequest = Schemas["UpdateProfileRequest"];
+export type UpdateCareerTargetRequest = Schemas["UpdateCareerTargetRequest"];
+export type CareerStage = NonNullable<UpdateCareerTargetRequest["careerStage"]>;
+export type TargetMarket = NonNullable<UpdateCareerTargetRequest["targetMarket"]>;
+export type Industry = NonNullable<UpdateCareerTargetRequest["industry"]>;
+export type NyscStatus = NonNullable<UpdateCareerTargetRequest["nyscStatus"]>;
 
 export type WorkExperienceResponse = Schemas["WorkExperienceResponse"];
 export type WorkExperienceRequest = Schemas["WorkExperienceRequest"];
@@ -23,6 +28,10 @@ export type EducationRequest = Schemas["EducationRequest"];
 
 export type SkillResponse = Schemas["SkillResponse"];
 export type SkillRequest = Schemas["SkillRequest"];
+
+export type RedFlagResponse = Schemas["RedFlagResponse"];
+export type ProfileImportPreviewResponse = Schemas["ProfileImportPreviewResponse"];
+export type ProfileImportApplyRequest = Schemas["ProfileImportApplyRequest"];
 
 export type ResumeResponse = Schemas["ResumeResponse"];
 export type ResumeSummaryResponse = Schemas["ResumeSummaryResponse"];

@@ -3,7 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowLeft, Download, Loader2, Printer, Trash2 } from "lucide-react";
+import { ArrowLeft, Download, Trash2 } from "lucide-react";
 import toast from "react-hot-toast";
 
 import { Badge } from "@/components/ui/badge";
@@ -15,9 +15,9 @@ import { CopyButton } from "@/components/shared/copy-button";
 import { MarkdownContent } from "@/components/shared/markdown-content";
 import { MarkdownEditor } from "@/components/shared/markdown-editor";
 import { useAutosave } from "@/hooks/use-autosave";
+import { usePdfDownload } from "@/hooks/use-pdf-download";
 import {
   useDeleteCoverLetter,
-  useExportCoverLetterPdf,
   useUpdateCoverLetter,
 } from "@/features/cover-letters/hooks";
 import { showApiErrorToast } from "@/lib/error-toast";
@@ -32,7 +32,6 @@ export function CoverLetterEditor({ coverLetter }: { coverLetter: CoverLetterRes
 
   const updateCoverLetter = useUpdateCoverLetter(coverLetter.id!);
   const deleteCoverLetter = useDeleteCoverLetter();
-  const exportPdf = useExportCoverLetterPdf();
 
   const { status } = useAutosave({
     value: { title, content },
@@ -50,17 +49,13 @@ export function CoverLetterEditor({ coverLetter }: { coverLetter: CoverLetterRes
     }
   }
 
-  async function handleExportPdf() {
-    try {
-      const { url } = await exportPdf.mutateAsync(coverLetter.id!);
-      if (url) {
-        window.open(url, "_blank", "noopener,noreferrer");
-        toast.success("PDF exported");
-      }
-    } catch (error) {
-      showApiErrorToast(error);
-    }
-  }
+  /* The server export writes raw Markdown into a monospace page; the print
+     engine renders the document as displayed. See usePdfDownload. */
+  const handleDownloadPdf = usePdfDownload({
+    title,
+    content,
+    fallbackName: "Cover letter",
+  });
 
   return (
     <div className="space-y-6">
@@ -80,22 +75,9 @@ export function CoverLetterEditor({ coverLetter }: { coverLetter: CoverLetterRes
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <CopyButton value={content} label="Copy" />
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={handleExportPdf}
-            disabled={exportPdf.isPending}
-          >
-            {exportPdf.isPending ? (
-              <Loader2 className="size-4 animate-spin" />
-            ) : (
-              <Download className="size-4" />
-            )}
-            Export PDF
-          </Button>
-          <Button variant="outline" size="sm" onClick={() => window.print()}>
-            <Printer className="size-4" />
-            Print
+          <Button variant="outline" size="sm" onClick={handleDownloadPdf}>
+            <Download className="size-4" />
+            Download PDF
           </Button>
           <Button
             variant="outline"

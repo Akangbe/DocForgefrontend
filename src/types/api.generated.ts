@@ -4,6 +4,22 @@
  */
 
 export interface paths {
+    "/api/v1/users/me": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["me"];
+        put: operations["updateMe"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/sops/{sopId}": {
         parameters: {
             query?: never;
@@ -45,6 +61,22 @@ export interface paths {
         };
         get: operations["getProfile"];
         put: operations["updateBasics"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/profile/target": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["updateTarget"];
         post?: never;
         delete?: never;
         options?: never;
@@ -164,6 +196,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/resumes/{resumeId}/versions/{versionId}/restore": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["restoreVersion"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/resumes/{resumeId}/tailor": {
         parameters: {
             query?: never;
@@ -190,6 +238,22 @@ export interface paths {
         get?: never;
         put?: never;
         post: operations["jobMatch"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/resumes/{resumeId}/health": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["health"];
         delete?: never;
         options?: never;
         head?: never;
@@ -228,6 +292,38 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/resumes/{resumeId}/assist": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["assist"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/resumes/{resumeId}/assist/exchanges/{exchangeId}/accept": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["acceptAssistExchange"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/resumes/generate": {
         parameters: {
             query?: never;
@@ -254,6 +350,54 @@ export interface paths {
         get?: never;
         put?: never;
         post: operations["addSkill"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/profile/import/preview/text": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["previewText"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/profile/import/preview/file": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["previewFile"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/profile/import/apply": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["apply"];
         delete?: never;
         options?: never;
         head?: never;
@@ -372,6 +516,38 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/auth/password-reset/request": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["requestPasswordReset"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/password-reset/confirm": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["confirmPasswordReset"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/auth/logout": {
         parameters: {
             query?: never;
@@ -452,22 +628,6 @@ export interface paths {
         patch: operations["updateStatus"];
         trace?: never;
     };
-    "/api/v1/users/me": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["me"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/api/v1/tenants/theme": {
         parameters: {
             query?: never;
@@ -500,6 +660,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/subscription/usage": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getUsage"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/sops": {
         parameters: {
             query?: never;
@@ -524,6 +700,54 @@ export interface paths {
             cookie?: never;
         };
         get: operations["list_2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/resumes/{resumeId}/versions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listVersions"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/resumes/{resumeId}/versions/{versionId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getVersion"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/resumes/{resumeId}/assist/{conversationId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["assistThread"];
         put?: never;
         post?: never;
         delete?: never;
@@ -639,6 +863,19 @@ export interface components {
                 [key: string]: string;
             };
         };
+        UpdateUserRequest: {
+            fullName: string;
+        };
+        UserResponse: {
+            /** Format: uuid */
+            id?: string;
+            email?: string;
+            fullName?: string;
+            /** @enum {string} */
+            role?: "USER" | "ADMIN" | "SUPER_ADMIN";
+            /** Format: date-time */
+            createdAt?: string;
+        };
         UpdateSopRequest: {
             title: string;
             content: string;
@@ -705,6 +942,14 @@ export interface components {
             websiteUrl?: string;
             linkedinUrl?: string;
             githubUrl?: string;
+            /** @enum {string} */
+            careerStage?: "STUDENT" | "RECENT_GRADUATE" | "EARLY_CAREER" | "MID_CAREER" | "SENIOR" | "CAREER_SWITCHER";
+            /** @enum {string} */
+            targetMarket?: "NIGERIA" | "AFRICA" | "UK" | "EUROPE" | "US" | "CANADA" | "MIDDLE_EAST" | "REMOTE_GLOBAL";
+            /** @enum {string} */
+            industry?: "TECHNOLOGY" | "BANKING_FINANCE" | "CONSULTING_PROFESSIONAL_SERVICES" | "OIL_GAS_ENERGY" | "TELECOMMUNICATIONS" | "HEALTHCARE" | "EDUCATION" | "GOVERNMENT_PUBLIC_SECTOR" | "NGO_DEVELOPMENT" | "MANUFACTURING_FMCG" | "MEDIA_CREATIVE" | "LEGAL" | "ENGINEERING_CONSTRUCTION" | "LOGISTICS_SUPPLY_CHAIN" | "AGRICULTURE" | "HOSPITALITY_RETAIL" | "OTHER";
+            /** @enum {string} */
+            nyscStatus?: "NOT_APPLICABLE" | "AWAITING_MOBILISATION" | "SERVING" | "COMPLETED" | "EXEMPTED";
             experiences?: components["schemas"]["WorkExperienceResponse"][];
             educations?: components["schemas"]["EducationResponse"][];
             skills?: components["schemas"]["SkillResponse"][];
@@ -728,6 +973,16 @@ export interface components {
             /** Format: date */
             endDate?: string;
             description?: string;
+        };
+        UpdateCareerTargetRequest: {
+            /** @enum {string} */
+            careerStage?: "STUDENT" | "RECENT_GRADUATE" | "EARLY_CAREER" | "MID_CAREER" | "SENIOR" | "CAREER_SWITCHER";
+            /** @enum {string} */
+            targetMarket?: "NIGERIA" | "AFRICA" | "UK" | "EUROPE" | "US" | "CANADA" | "MIDDLE_EAST" | "REMOTE_GLOBAL";
+            /** @enum {string} */
+            industry?: "TECHNOLOGY" | "BANKING_FINANCE" | "CONSULTING_PROFESSIONAL_SERVICES" | "OIL_GAS_ENERGY" | "TELECOMMUNICATIONS" | "HEALTHCARE" | "EDUCATION" | "GOVERNMENT_PUBLIC_SECTOR" | "NGO_DEVELOPMENT" | "MANUFACTURING_FMCG" | "MEDIA_CREATIVE" | "LEGAL" | "ENGINEERING_CONSTRUCTION" | "LOGISTICS_SUPPLY_CHAIN" | "AGRICULTURE" | "HOSPITALITY_RETAIL" | "OTHER";
+            /** @enum {string} */
+            nyscStatus?: "NOT_APPLICABLE" | "AWAITING_MOBILISATION" | "SERVING" | "COMPLETED" | "EXEMPTED";
         };
         WorkExperienceRequest: {
             company: string;
@@ -786,6 +1041,13 @@ export interface components {
             authorizationUrl?: string;
             reference?: string;
         };
+        ExportPdfRequest: {
+            /** @enum {string} */
+            template?: "CLASSIC" | "MODERN" | "MINIMAL";
+            accentColor?: string;
+            /** @enum {string} */
+            paperSize?: "A4" | "LETTER";
+        };
         ExportedDocumentResponse: {
             url?: string;
         };
@@ -816,6 +1078,14 @@ export interface components {
             range?: string;
             note?: string;
         };
+        RedFlagResponse: {
+            /** @enum {string} */
+            type?: "DATE_OF_BIRTH" | "MARITAL_STATUS" | "EMBEDDED_PHOTO";
+            message?: string;
+        };
+        ResumeHealthResponse: {
+            redFlags?: components["schemas"]["RedFlagResponse"][];
+        };
         AtsReviewRequest: {
             jobDescription: string;
         };
@@ -826,6 +1096,19 @@ export interface components {
             missingKeywords?: string[];
             suggestions?: string;
         };
+        ResumeAssistRequest: {
+            /** Format: uuid */
+            conversationId?: string;
+            instruction: string;
+        };
+        ResumeAssistResponse: {
+            /** Format: uuid */
+            conversationId?: string;
+            /** Format: uuid */
+            exchangeId?: string;
+            proposedContent?: string;
+            reply?: string;
+        };
         GenerateResumeRequest: {
             title: string;
             targetRole?: string;
@@ -833,6 +1116,22 @@ export interface components {
         };
         SkillRequest: {
             name: string;
+        };
+        ProfileImportTextRequest: {
+            text: string;
+        };
+        ProfileImportPreviewResponse: {
+            basics?: components["schemas"]["UpdateProfileRequest"];
+            experiences?: components["schemas"]["WorkExperienceRequest"][];
+            educations?: components["schemas"]["EducationRequest"][];
+            skills?: components["schemas"]["SkillRequest"][];
+            redFlags?: components["schemas"]["RedFlagResponse"][];
+        };
+        ProfileImportApplyRequest: {
+            basics?: components["schemas"]["UpdateProfileRequest"];
+            experiences?: components["schemas"]["WorkExperienceRequest"][];
+            educations?: components["schemas"]["EducationRequest"][];
+            skills?: components["schemas"]["SkillRequest"][];
         };
         GenerateCoverLetterRequest: {
             title: string;
@@ -853,18 +1152,15 @@ export interface components {
             refreshToken?: string;
             user?: components["schemas"]["UserResponse"];
         };
-        UserResponse: {
-            /** Format: uuid */
-            id?: string;
-            email?: string;
-            fullName?: string;
-            /** @enum {string} */
-            role?: "USER" | "ADMIN" | "SUPER_ADMIN";
-            /** Format: date-time */
-            createdAt?: string;
-        };
         RefreshTokenRequest: {
             refreshToken: string;
+        };
+        PasswordResetRequest: {
+            email: string;
+        };
+        PasswordResetConfirmRequest: {
+            token: string;
+            newPassword: string;
         };
         LoginRequest: {
             email: string;
@@ -911,8 +1207,12 @@ export interface components {
             count?: number;
             /** Format: int32 */
             limit?: number;
+            /** Format: int32 */
+            remaining?: number;
             /** Format: date */
             periodStart?: string;
+            /** Format: date */
+            resetsOn?: string;
         };
         UpdateTenantStatusRequest: {
             /** @enum {string} */
@@ -966,6 +1266,37 @@ export interface components {
             createdAt?: string;
             /** Format: date-time */
             updatedAt?: string;
+        };
+        ResumeVersionSummaryResponse: {
+            /** Format: uuid */
+            id?: string;
+            /** @enum {string} */
+            reason?: "BEFORE_MANUAL_EDIT" | "BEFORE_ASSIST_ACCEPT" | "BEFORE_RESTORE";
+            /** Format: date-time */
+            createdAt?: string;
+        };
+        ResumeVersionResponse: {
+            /** Format: uuid */
+            id?: string;
+            content?: string;
+            /** @enum {string} */
+            reason?: "BEFORE_MANUAL_EDIT" | "BEFORE_ASSIST_ACCEPT" | "BEFORE_RESTORE";
+            /** Format: date-time */
+            createdAt?: string;
+        };
+        ResumeAssistExchangeResponse: {
+            /** Format: uuid */
+            id?: string;
+            instruction?: string;
+            proposedContent?: string;
+            reply?: string;
+            /** Format: date-time */
+            createdAt?: string;
+        };
+        ResumeAssistThreadResponse: {
+            /** Format: uuid */
+            conversationId?: string;
+            exchanges?: components["schemas"]["ResumeAssistExchangeResponse"][];
         };
         CoverLetterSummaryResponse: {
             /** Format: uuid */
@@ -1059,6 +1390,86 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    me: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["UserResponse"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    updateMe: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateUserRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["UserResponse"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
     get: {
         parameters: {
             query?: never;
@@ -1351,6 +1762,48 @@ export interface operations {
         requestBody: {
             content: {
                 "application/json": components["schemas"]["UpdateProfileRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ProfileResponse"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    updateTarget: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateCareerTargetRequest"];
             };
         };
         responses: {
@@ -1762,7 +2215,11 @@ export interface operations {
             };
             cookie?: never;
         };
-        requestBody?: never;
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["ExportPdfRequest"];
+            };
+        };
         responses: {
             /** @description OK */
             200: {
@@ -1813,6 +2270,47 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["SopResponse"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    restoreVersion: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                resumeId: string;
+                versionId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ResumeResponse"];
                 };
             };
             /** @description Bad Request */
@@ -1923,7 +2421,7 @@ export interface operations {
             };
         };
     };
-    exportPdf_1: {
+    health: {
         parameters: {
             query?: never;
             header?: never;
@@ -1933,6 +2431,50 @@ export interface operations {
             cookie?: never;
         };
         requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ResumeHealthResponse"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    exportPdf_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                resumeId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["ExportPdfRequest"];
+            };
+        };
         responses: {
             /** @description OK */
             200: {
@@ -1985,6 +2527,91 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["AtsReviewResponse"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    assist: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                resumeId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ResumeAssistRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ResumeAssistResponse"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    acceptAssistExchange: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                resumeId: string;
+                exchangeId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ResumeResponse"];
                 };
             };
             /** @description Bad Request */
@@ -2069,6 +2696,135 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["SkillResponse"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    previewText: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ProfileImportTextRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ProfileImportPreviewResponse"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    previewFile: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "multipart/form-data": {
+                    /** Format: binary */
+                    file: string;
+                };
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ProfileImportPreviewResponse"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    apply: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ProfileImportApplyRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ProfileResponse"];
                 };
             };
             /** @description Bad Request */
@@ -2226,7 +2982,11 @@ export interface operations {
             };
             cookie?: never;
         };
-        requestBody?: never;
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["ExportPdfRequest"];
+            };
+        };
         responses: {
             /** @description OK */
             200: {
@@ -2362,6 +3122,86 @@ export interface operations {
                 content: {
                     "*/*": components["schemas"]["AuthResponse"];
                 };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    requestPasswordReset: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PasswordResetRequest"];
+            };
+        };
+        responses: {
+            /** @description Accepted */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    confirmPasswordReset: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PasswordResetConfirmRequest"];
+            };
+        };
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
             /** @description Bad Request */
             400: {
@@ -2633,44 +3473,6 @@ export interface operations {
             };
         };
     };
-    me: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["UserResponse"];
-                };
-            };
-            /** @description Bad Request */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description Internal Server Error */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["ErrorResponse"];
-                };
-            };
-        };
-    };
     theme: {
         parameters: {
             query?: {
@@ -2727,6 +3529,44 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["SubscriptionResponse"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    getUsage: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["GenerationUsageResponse"];
                 };
             };
             /** @description Bad Request */
@@ -2809,6 +3649,128 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["PageResponseResumeSummaryResponse"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    listVersions: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                resumeId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ResumeVersionSummaryResponse"][];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    getVersion: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                resumeId: string;
+                versionId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ResumeVersionResponse"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    assistThread: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                resumeId: string;
+                conversationId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ResumeAssistThreadResponse"];
                 };
             };
             /** @description Bad Request */

@@ -35,8 +35,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     );
   }
 
+  /* print: the shell's own background would otherwise fill the space under a
+     short résumé, a grey (or, in dark mode, black) band on the PDF. */
   return (
-    <div className="flex min-h-screen bg-background">
+    <div className="flex min-h-screen bg-background print:min-h-0 print:bg-white">
       <Sidebar />
       <div className="flex min-w-0 flex-1 flex-col">
         <Topbar onOpenCommandPalette={() => setCommandOpen(true)} />

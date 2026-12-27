@@ -13,6 +13,34 @@ import type {
   UpdateResumeRequest,
 } from "@/types";
 
+/* Matches docs/api-reference.md §9 "Resume Assistant" — not yet in the
+   generated OpenAPI types, move into api.generated.ts once codegen picks it
+   up. */
+export interface AssistResumeRequest {
+  conversationId: string | null;
+  instruction: string;
+}
+
+export interface AssistResumeResponse {
+  conversationId: string;
+  exchangeId: string;
+  reply: string;
+  proposedContent: string;
+}
+
+export interface AssistConversationExchange {
+  id: string;
+  instruction: string;
+  proposedContent: string;
+  reply: string;
+  createdAt: string;
+}
+
+export interface AssistConversationResponse {
+  conversationId: string;
+  exchanges: AssistConversationExchange[];
+}
+
 export const resumesService = {
   list: (page = 0, size = 20) =>
     http
@@ -45,6 +73,21 @@ export const resumesService = {
   jobMatch: (id: string, payload: JobMatchRequest) =>
     http
       .post<JobMatchResponse>(`/api/v1/resumes/${id}/job-match`, payload)
+      .then((r) => r.data),
+
+  assist: (id: string, payload: AssistResumeRequest) =>
+    http
+      .post<AssistResumeResponse>(`/api/v1/resumes/${id}/assist`, payload)
+      .then((r) => r.data),
+
+  getAssistConversation: (id: string, conversationId: string) =>
+    http
+      .get<AssistConversationResponse>(`/api/v1/resumes/${id}/assist/${conversationId}`)
+      .then((r) => r.data),
+
+  acceptAssistExchange: (id: string, exchangeId: string) =>
+    http
+      .post<ResumeResponse>(`/api/v1/resumes/${id}/assist/exchanges/${exchangeId}/accept`)
       .then((r) => r.data),
 
   exportPdf: (id: string) =>

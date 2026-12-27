@@ -23,3 +23,8 @@ export const atsReviewSchema = z.object({
   jobDescription: z.string().min(1, "Job description is required").max(8000),
 });
 export type AtsReviewFormValues = z.infer<typeof atsReviewSchema>;
+
+export const jobMatchSchema = z.object({
+  jobDescription: z.string().min(1, "Job description is required").max(8000),
+});
+export type JobMatchFormValues = z.infer<typeof jobMatchSchema>;

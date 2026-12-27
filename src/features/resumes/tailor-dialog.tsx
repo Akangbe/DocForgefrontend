@@ -62,8 +62,9 @@ export function TailorDialog({ resumeId, open, onOpenChange }: TailorDialogProps
         <DialogHeader>
           <DialogTitle>Tailor this resume</DialogTitle>
           <DialogDescription>
-            Creates a new resume tailored to the job description below — your original
-            stays untouched.
+            Creates a copy with what this job asks for moved to the top: your bullets,
+            summary and skills are reordered, never rewritten, so every word and number stays
+            yours. Your original stays untouched.
           </DialogDescription>
         </DialogHeader>
         <Form {...form}>

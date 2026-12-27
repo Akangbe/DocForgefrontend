@@ -1,6 +1,9 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
-import { resumesService } from "@/services/resumes.service";
+import {
+  resumesService,
+  type AssistResumeRequest,
+} from "@/services/resumes.service";
 import type {
   AtsReviewRequest,
   GenerateResumeRequest,
@@ -82,6 +85,23 @@ export function useAtsReview(id: string) {
 export function useJobMatch(id: string) {
   return useMutation({
     mutationFn: (payload: JobMatchRequest) => resumesService.jobMatch(id, payload),
+  });
+}
+
+export function useAssistResume(id: string) {
+  return useMutation({
+    mutationFn: (payload: AssistResumeRequest) => resumesService.assist(id, payload),
+  });
+}
+
+export function useAcceptAssistExchange(id: string) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (exchangeId: string) => resumesService.acceptAssistExchange(id, exchangeId),
+    onSuccess: (data) => {
+      queryClient.setQueryData(resumeKeys.detail(id), data);
+      queryClient.invalidateQueries({ queryKey: resumeKeys.lists() });
+    },
   });
 }
 

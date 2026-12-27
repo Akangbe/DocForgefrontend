@@ -3,7 +3,9 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { profileService } from "@/services/profile.service";
 import type {
   EducationRequest,
+  ProfileImportApplyRequest,
   SkillRequest,
+  UpdateCareerTargetRequest,
   UpdateProfileRequest,
   WorkExperienceRequest,
 } from "@/types";
@@ -28,6 +30,14 @@ export function useUpdateProfileBasics() {
   const invalidate = useInvalidateProfile();
   return useMutation({
     mutationFn: (payload: UpdateProfileRequest) => profileService.updateBasics(payload),
+    onSuccess: invalidate,
+  });
+}
+
+export function useUpdateCareerTarget() {
+  const invalidate = useInvalidateProfile();
+  return useMutation({
+    mutationFn: (payload: UpdateCareerTargetRequest) => profileService.updateTarget(payload),
     onSuccess: invalidate,
   });
 }
@@ -94,6 +104,28 @@ export function useDeleteSkill() {
   const invalidate = useInvalidateProfile();
   return useMutation({
     mutationFn: (id: string) => profileService.deleteSkill(id),
+    onSuccess: invalidate,
+  });
+}
+
+/* CV import. Previews are mutations (not queries): each one is an AI call
+   that the user triggers explicitly and that must never re-run on refocus. */
+export function useImportPreviewFile() {
+  return useMutation({
+    mutationFn: (file: File) => profileService.importPreviewFile(file),
+  });
+}
+
+export function useImportPreviewText() {
+  return useMutation({
+    mutationFn: (text: string) => profileService.importPreviewText(text),
+  });
+}
+
+export function useImportApply() {
+  const invalidate = useInvalidateProfile();
+  return useMutation({
+    mutationFn: (payload: ProfileImportApplyRequest) => profileService.importApply(payload),
     onSuccess: invalidate,
   });
 }

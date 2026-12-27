@@ -3,7 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowLeft, Download, Loader2, Printer, Trash2 } from "lucide-react";
+import { ArrowLeft, Download, Trash2 } from "lucide-react";
 import toast from "react-hot-toast";
 
 import { Badge } from "@/components/ui/badge";
@@ -15,7 +15,8 @@ import { CopyButton } from "@/components/shared/copy-button";
 import { MarkdownContent } from "@/components/shared/markdown-content";
 import { MarkdownEditor } from "@/components/shared/markdown-editor";
 import { useAutosave } from "@/hooks/use-autosave";
-import { useDeleteSop, useExportSopPdf, useUpdateSop } from "@/features/sops/hooks";
+import { usePdfDownload } from "@/hooks/use-pdf-download";
+import { useDeleteSop, useUpdateSop } from "@/features/sops/hooks";
 import { showApiErrorToast } from "@/lib/error-toast";
 import { formatDate } from "@/utils/format";
 import type { SopResponse } from "@/types";
@@ -28,7 +29,6 @@ export function SopEditor({ sop }: { sop: SopResponse }) {
 
   const updateSop = useUpdateSop(sop.id!);
   const deleteSop = useDeleteSop();
-  const exportPdf = useExportSopPdf();
 
   const { status } = useAutosave({
     value: { title, content },
@@ -46,17 +46,13 @@ export function SopEditor({ sop }: { sop: SopResponse }) {
     }
   }
 
-  async function handleExportPdf() {
-    try {
-      const { url } = await exportPdf.mutateAsync(sop.id!);
-      if (url) {
-        window.open(url, "_blank", "noopener,noreferrer");
-        toast.success("PDF exported");
-      }
-    } catch (error) {
-      showApiErrorToast(error);
-    }
-  }
+  /* The server export writes raw Markdown into a monospace page; the print
+     engine renders the document as displayed. See usePdfDownload. */
+  const handleDownloadPdf = usePdfDownload({
+    title,
+    content,
+    fallbackName: "Statement of purpose",
+  });
 
   return (
     <div className="space-y-6">
@@ -76,22 +72,9 @@ export function SopEditor({ sop }: { sop: SopResponse }) {
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <CopyButton value={content} label="Copy" />
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={handleExportPdf}
-            disabled={exportPdf.isPending}
-          >
-            {exportPdf.isPending ? (
-              <Loader2 className="size-4 animate-spin" />
-            ) : (
-              <Download className="size-4" />
-            )}
-            Export PDF
-          </Button>
-          <Button variant="outline" size="sm" onClick={() => window.print()}>
-            <Printer className="size-4" />
-            Print
+          <Button variant="outline" size="sm" onClick={handleDownloadPdf}>
+            <Download className="size-4" />
+            Download PDF
           </Button>
           <Button
             variant="outline"

@@ -16,6 +16,42 @@ export const PAPER_SIZES = {
 export type PaperSize = keyof typeof PAPER_SIZES;
 
 /**
+ * Printer margins for every page after the first, in CSS px (56px ≈ 15mm).
+ *
+ * The first page needs none at the top: each template's own padding is the
+ * margin there. Without a margin on the rest, a page break lands text flush
+ * against the paper's edge, so page 2 starts at the very top of the sheet and
+ * page 1 runs to its bottom edge, which reads as cut off and is lost entirely
+ * on printers with a non-printable border.
+ */
+export const PRINT_MARGIN = { top: 56, bottom: 56 } as const;
+
+/** The @page rule matching PRINT_MARGIN, for the preview to inject. */
+export function pageRule(size: PaperSize): string {
+  const css = PAPER_SIZES[size].css;
+  return (
+    `@media print{` +
+    `@page{size:${css};margin:${PRINT_MARGIN.top}px 0 ${PRINT_MARGIN.bottom}px}` +
+    `@page:first{margin-top:0}` +
+    `}`
+  );
+}
+
+/**
+ * Where the printer will break the sheet, as offsets from its top. Page 1
+ * holds `height - bottom` of content; every later page `height - top - bottom`.
+ */
+export function pageBreaks(size: PaperSize, contentHeight: number): number[] {
+  const { height } = PAPER_SIZES[size];
+  const first = height - PRINT_MARGIN.bottom;
+  const step = height - PRINT_MARGIN.top - PRINT_MARGIN.bottom;
+  const breaks: number[] = [];
+  /* 2px of slack so sub-pixel rounding can't conjure an empty last page. */
+  for (let at = first; at < contentHeight - 2; at += step) breaks.push(at);
+  return breaks;
+}
+
+/**
  * The sheet itself. Height is a *minimum* so content flows past one page and
  * the page-break guides show where the printer will cut, rather than the
  * document being silently clipped at 1123px.
@@ -56,7 +92,8 @@ export function PaperSheet({
     return () => observer.disconnect();
   }, []);
 
-  const pages = Math.max(1, Math.ceil(contentHeight / height));
+  const breaks = pageBreaks(size, contentHeight);
+  const pages = breaks.length + 1;
 
   React.useEffect(() => {
     onPageCountChange?.(pages);
@@ -88,11 +125,11 @@ export function PaperSheet({
 
         {showGuides && pages > 1 && (
           <div aria-hidden className="pointer-events-none absolute inset-0 print:hidden">
-            {Array.from({ length: pages - 1 }).map((_, i) => (
+            {breaks.map((top, i) => (
               <div
                 key={i}
                 className="absolute right-0 left-0 border-t border-dashed border-black/25"
-                style={{ top: height * (i + 1) }}
+                style={{ top }}
               >
                 <span className="absolute -top-2.5 right-2 rounded-sm bg-black/55 px-1.5 py-0.5 text-[9px] leading-none font-medium tracking-wide text-white">
                   Page {i + 2}

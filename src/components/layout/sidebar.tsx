@@ -13,6 +13,7 @@ import { SidebarNavGroup } from "@/components/layout/sidebar-nav";
 import { Logo } from "@/components/layout/logo";
 import { PlanBadge } from "@/components/shared/status-badge";
 import { useSubscription } from "@/features/subscription/hooks";
+import { UsageMeter } from "@/features/subscription/usage-meter";
 import { useAuth } from "@/providers/auth-provider";
 
 export function Sidebar() {
@@ -66,11 +67,10 @@ function PlanFooter() {
           <PlanBadge plan={plan} />
         </div>
 
+        <UsageMeter className="mt-3" />
+
         {plan === "FREE" ? (
           <>
-            <p className="mt-2.5 text-xs leading-relaxed text-fg-muted">
-              Upgrade for a higher monthly generation allowance.
-            </p>
             <Button asChild size="sm" className="mt-3 w-full">
               <Link href="/subscription">
                 Upgrade
