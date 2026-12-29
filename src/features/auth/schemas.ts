@@ -18,3 +18,17 @@ export const registerSchema = z.object({
     .max(72, "Password must be 72 characters or fewer"),
 });
 export type RegisterFormValues = z.infer<typeof registerSchema>;
+
+export const forgotPasswordSchema = loginSchema.pick({ email: true });
+export type ForgotPasswordFormValues = z.infer<typeof forgotPasswordSchema>;
+
+export const resetPasswordSchema = z
+  .object({
+    newPassword: registerSchema.shape.password,
+    confirmPassword: z.string().min(1, "Repeat your new password"),
+  })
+  .refine((values) => values.newPassword === values.confirmPassword, {
+    path: ["confirmPassword"],
+    message: "Passwords don't match",
+  });
+export type ResetPasswordFormValues = z.infer<typeof resetPasswordSchema>;

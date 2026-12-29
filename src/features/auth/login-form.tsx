@@ -57,6 +57,14 @@ export function LoginForm() {
       <p className="mt-2 text-[0.875rem] text-fg-muted">
         Log in to continue building your applications.
       </p>
+      {searchParams.get("reset") === "1" && (
+        <p
+          role="status"
+          className="mt-4 rounded-md border border-line bg-surface-hover px-3 py-2 text-[0.8125rem] text-fg"
+        >
+          Your password was changed. Log in with the new one.
+        </p>
+      )}
 
       <Form {...form}>
         <form
@@ -87,7 +95,15 @@ export function LoginForm() {
             name="password"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Password</FormLabel>
+                <div className="flex items-center justify-between">
+                  <FormLabel>Password</FormLabel>
+                  <Link
+                    href="/forgot-password"
+                    className="text-[0.8125rem] font-medium text-brand underline decoration-brand/30 underline-offset-4 hover:decoration-brand"
+                  >
+                    Forgot password?
+                  </Link>
+                </div>
                 <FormControl>
                   <Input
                     type="password"

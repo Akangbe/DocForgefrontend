@@ -1,5 +1,11 @@
 import { http } from "@/lib/http";
-import type { AuthResponse, LoginRequest, RegisterRequest } from "@/types";
+import type {
+  AuthResponse,
+  LoginRequest,
+  PasswordResetConfirmRequest,
+  PasswordResetRequest,
+  RegisterRequest,
+} from "@/types";
 
 export const authService = {
   register: (payload: RegisterRequest) =>
@@ -15,4 +21,14 @@ export const authService = {
 
   logout: (refreshToken: string) =>
     http.post<void>("/api/v1/auth/logout", { refreshToken }).then((r) => r.data),
+
+  requestPasswordReset: (payload: PasswordResetRequest) =>
+    http
+      .post<void>("/api/v1/auth/password-reset/request", payload)
+      .then((r) => r.data),
+
+  confirmPasswordReset: (payload: PasswordResetConfirmRequest) =>
+    http
+      .post<void>("/api/v1/auth/password-reset/confirm", payload)
+      .then((r) => r.data),
 };

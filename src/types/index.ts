@@ -11,6 +11,8 @@ export type AuthResponse = Schemas["AuthResponse"];
 export type RegisterRequest = Schemas["RegisterRequest"];
 export type LoginRequest = Schemas["LoginRequest"];
 export type RefreshTokenRequest = Schemas["RefreshTokenRequest"];
+export type PasswordResetRequest = Schemas["PasswordResetRequest"];
+export type PasswordResetConfirmRequest = Schemas["PasswordResetConfirmRequest"];
 
 export type ProfileResponse = Schemas["ProfileResponse"];
 export type UpdateProfileRequest = Schemas["UpdateProfileRequest"];
